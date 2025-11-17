@@ -17,7 +17,7 @@ class MyApp extends StatelessWidget {
       designSize: const Size(375, 812),
       minTextAdapt: true,
       child: GetMaterialApp(
-        initialRoute: RouteName.splashView,
+        initialRoute: RouteName.singin,
         getPages: appRoute,
         debugShowCheckedModeBanner: false,
         textDirection: TextDirection.rtl,
