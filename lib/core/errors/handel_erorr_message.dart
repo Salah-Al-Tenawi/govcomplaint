@@ -1,12 +1,22 @@
-
 class HandelErorrMessage {
+  static final Map<RegExp, String> errorPatterns = {
+    RegExp(r'invalid credentials', caseSensitive: false):
+        "كلمة المرور غير صحيحة",
+    RegExp(r'too many login attempts', caseSensitive: false):
+        "محاولات عديدة فاشلة",
+    RegExp(r'please try again in \d+ minutes', caseSensitive: false):
+        "يرجى المحاولة بعد دقائق",
+
+    RegExp(r'Login failed', caseSensitive: false): "البيانات غير صحيحة",
+  };
+
   static String login(String message) {
-    switch (message) {
-      case "Invalid credentials":
-        return "كلمة المرور غير صحيحة";
-      default:
-        return "حدث خطأ غير متوقع";
+    for (var pattern in errorPatterns.entries) {
+      if (pattern.key.hasMatch(message)) {
+        return pattern.value;
+      }
     }
+    return "حدث خطأ غير متوقع";
   }
 
   static String singin(String message) {
@@ -83,8 +93,9 @@ class HandelErorrMessage {
 
     if (lowerCaseMessage.contains("missing required verification documents")) {
       return "يجب عليك توثيق حسابك لضمان الأمان";
-    } else if (lowerCaseMessage
-        .contains("you must be verified as a driver to create rides")) {
+    } else if (lowerCaseMessage.contains(
+      "you must be verified as a driver to create rides",
+    )) {
       return "يجب عليك توثيق حسابك لضمان الأمان";
     } else if (lowerCaseMessage.contains("insufficient wallet balance")) {
       return "لا يوجد رصيد كافي في المحفظة";
@@ -94,7 +105,6 @@ class HandelErorrMessage {
       return "حدث خطأ غير متوقع";
     }
   }
-
 
   static String finishRide(String message) {
     switch (message) {
@@ -110,11 +120,8 @@ class HandelErorrMessage {
       case "You must be verified as a passenger to view bookings":
         return "لم يتم توثيق الحساب ";
 
-
       case " Ride is not in confirmation state":
-
         return "لم يتم توثيق انهاء الرحلة من قبل السائق بعد  ";
-
 
       default:
         return "حدث خطأ غير متوقع";

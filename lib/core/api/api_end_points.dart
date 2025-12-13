@@ -1,8 +1,16 @@
 class ApiEndPoint {
-  static const baserUrl = "http://192.168.43.81:8000/api";
+  static const baserUrl = "https://web.autotap.site/api";
+  // auth
 
-  static const login = "$baserUrl/login";
-  static const singin = "$baserUrl/signup";
+  static const login = "$baserUrl/auth/login";
+  static const singin = "$baserUrl/auth/register";
+  static const verfiyEmail = "$baserUrl/auth/verify-email";
+  static const resendOtp = "$baserUrl/auth/resend-email-code";
+
+  static const logout = "$baserUrl/auth/logout";
+  static const newPassword = "$baserUrl";
+  static const forgetPassword = "$baserUrl/auth/resend-verification";
+  static const refreshToken = "$baserUrl/auth/refresh";
 }
 
 class ApiKey {
@@ -38,6 +46,7 @@ class ApiKey {
   static const averageRating = "average_rating";
   static const phoneNumber = "phone_number";
   static const otpCode = "otp_code";
+  static const code = "code";
 
   // Car Info
   static const typeOfCar = "type_of_car";
